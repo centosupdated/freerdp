@@ -1,6 +1,6 @@
 Name:           freerdp
 Version:        1.0.2
-Release:        2%{?dist}
+Release:        5%{?dist}
 Summary:        Remote Desktop Protocol client
 
 Group:          Applications/Communications
@@ -27,6 +27,10 @@ BuildRequires:  desktop-file-utils
 Provides:       xfreerdp = %{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       %{name}-plugins%{?_isa} = %{version}-%{release}
+
+Patch0: 0001-xfreerdp.1.xml-Don-t-claim-to-support-multiple-conne.patch
+Patch1: 0002-Replace-itemizedlist-s-with-variablelist-s.patch
+Patch2: 0003-List-plugins-available-in-RHEL-6.patch
 
 %description
 The xfreerdp Remote Desktop Protocol (RDP) client from the FreeRDP
@@ -72,6 +76,10 @@ developing applications that use %{name}-libs.
 %prep
 
 %setup -q
+
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 cat << EOF > xfreerdp.desktop 
 [Desktop Entry]
@@ -161,6 +169,17 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.0.2-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.2-4
+- Mass rebuild 2013-12-27
+
+* Thu Dec 19 2013 Soren Sandmann <ssp@redhat.com> - 1.0.2-3
+- Man page fixes
+  - Document that multiple connections don't work (988294)
+  - Document the list of plugins (988307, 988308)
+
 * Wed Feb 13 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.0.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
