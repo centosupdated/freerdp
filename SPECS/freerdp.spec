@@ -1,6 +1,6 @@
 Name:           freerdp
 Version:        1.0.2
-Release:        5%{?dist}.1
+Release:        6%{?dist}.1
 Summary:        Remote Desktop Protocol client
 
 Group:          Applications/Communications
@@ -32,8 +32,11 @@ Patch0: 0001-xfreerdp.1.xml-Don-t-claim-to-support-multiple-conne.patch
 Patch1: 0002-Replace-itemizedlist-s-with-variablelist-s.patch
 Patch2: 0003-List-plugins-available-in-RHEL-6.patch
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=1203124
+# https://bugzilla.redhat.com/show_bug.cgi?id=1186916
 Patch3: libfreerdp-core-fix-issue-436.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1296654
+Patch4: fix-crashes-in-pulseaudio.patch
 
 %description
 The xfreerdp Remote Desktop Protocol (RDP) client from the FreeRDP
@@ -84,6 +87,7 @@ developing applications that use %{name}-libs.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1 -b .fix-invalid-dereference
+%patch4 -p1 -b .fix-crashes-in-pulseaudio
 
 cat << EOF > xfreerdp.desktop 
 [Desktop Entry]
@@ -173,9 +177,13 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Thu Mar 19 2015 Ondrej Holy <oholy@redhat.com> - 1.0.2-5.el7_1.1
+* Fri Jan 15 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-6.el7_2.1
+- Fix crashes in pulseaudio
+- Resolves: #1298832
+
+* Thu Mar 19 2015 Ondrej Holy <oholy@redhat.com> - 1.0.2-6
 - Fix crash during CA verification caused by invalid pointer dereference
-- Resolves: #1203124
+- Resolves: #1186916
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.0.2-5
 - Mass rebuild 2014-01-24
