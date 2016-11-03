@@ -1,6 +1,6 @@
 Name:           freerdp
 Version:        1.0.2
-Release:        6%{?dist}.1
+Release:        10%{?dist}
 Summary:        Remote Desktop Protocol client
 
 Group:          Applications/Communications
@@ -37,6 +37,22 @@ Patch3: libfreerdp-core-fix-issue-436.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1296654
 Patch4: fix-crashes-in-pulseaudio.patch
+
+# Fix crash if pulseaudio device isn't specified
+# https://bugzilla.redhat.com/show_bug.cgi?id=1067543
+Patch5: rdpsnd-pulse-Fix-crash-if-device-isn-t-specified.patch
+
+# Fix crash if requested bitmap isn't in cache
+# https://bugzilla.redhat.com/show_bug.cgi?id=1311164
+Patch6: cover-the-case-of-servers-asking-for-cached-bitmaps-.patch
+
+# Add support for wildcard certificates
+# https://bugzilla.redhat.com/show_bug.cgi?id=1275241
+Patch7: libfreerdp-core-verify-TLS-certificate-with-both-TLS.patch
+Patch8: fix-issue-530-NLA-password-asked-after-certificate-r.patch
+Patch9: 1-Add-support-for-Wildcard-Certificates-2-For-Gatewa.patch
+Patch10: Using-the-more-efficient-code-for-comparing-host-nam.patch
+Patch11: Fixed-a-possible-buffer-overflow-issue.patch
 
 %description
 The xfreerdp Remote Desktop Protocol (RDP) client from the FreeRDP
@@ -88,6 +104,13 @@ developing applications that use %{name}-libs.
 %patch2 -p1
 %patch3 -p1 -b .fix-invalid-dereference
 %patch4 -p1 -b .fix-crashes-in-pulseaudio
+%patch5 -p1 -b .rdpsnd-pulse-fix-crash-if-device-isn-t-specified
+%patch6 -p1 -b .cover-the-case-of-servers-asking-for-cached-bitmaps-.patch
+%patch7 -p1 -b .libfreerdp-core-verify-TLS-certificate-with-both-TLS
+%patch8 -p1 -b .fix-issue-530-NLA-password-asked-after-certificate-r
+%patch9 -p1 -b .1-Add-support-for-Wildcard-Certificates-2-For-Gatewa
+%patch10 -p1 -b .Using-the-more-efficient-code-for-comparing-host-nam
+%patch11 -p1 -b .Fixed-a-possible-buffer-overflow-issue
 
 cat << EOF > xfreerdp.desktop 
 [Desktop Entry]
@@ -177,9 +200,18 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
-* Fri Jan 15 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-6.el7_2.1
+* Mon Apr 18 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-10
+- Add support for wildcard certificates (#1275241)
+
+* Wed Apr 6 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-9
+- Fix crash if requested bitmap isn't in cache (#1311164)
+
+* Wed Apr 6 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-8
+- Fix crash if pulseaudio device isn't specified (#1067543)
+
+* Fri Jan 15 2016 Ondrej Holy <oholy@redhat.com> - 1.0.2-7
 - Fix crashes in pulseaudio
-- Resolves: #1298832
+- Resolves: #1210049
 
 * Thu Mar 19 2015 Ondrej Holy <oholy@redhat.com> - 1.0.2-6
 - Fix crash during CA verification caused by invalid pointer dereference
