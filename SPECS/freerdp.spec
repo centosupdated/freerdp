@@ -18,13 +18,15 @@
 
 Name:           freerdp
 Version:        2.0.0
-Release:        1.rc4%{?dist}
+Release:        2.rc4%{?dist}
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
 URL:            http://www.freerdp.com/
 
 Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{gittag}/FreeRDP-%{gittag}.tar.gz
 Source1:        build-config.h
+
+Patch01:        fix-channels-smartcard-fix-StatusW_Call.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -295,6 +297,9 @@ install -m 644 %{SOURCE1} $RPM_BUILD_ROOT/%{_includedir}/freerdp2/freerdp/
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Mon Mar 30 2020 Ondrej Holy <oholy@redhat.com> - 2.0.0-2.rc4
+- Fix SCARD_INSUFFICIENT_BUFFER error (#1765199)
+
 * Wed Feb 20 2019 Ondrej Holy <oholy@redhat.com> - 2.0.0-1.rc4
 - Update to 2.0.0-rc4 (#1291254)
 
