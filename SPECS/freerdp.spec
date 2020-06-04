@@ -18,13 +18,18 @@
 
 Name:           freerdp
 Version:        2.0.0
-Release:        46.rc4%{?dist}
+Release:        46.rc4%{?dist}.2
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
 URL:            http://www.freerdp.com/
 
 Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{gittag}/FreeRDP-%{gittag}.tar.gz
+
+Patch1:         Fixed-CVE-2020-11521-Out-of-bounds-write-in-planar-c.patch
+Patch2:         Fix-CVE-2020-11523-clamp-invalid-rectangles-to-size-.patch
+Patch3:         Fix-CVE-2020-11524-out-of-bounds-access-in-interleav.patch
+Patch4:         Fixed-GHSL-2020-102-heap-overflow.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -295,6 +300,14 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Mon Jun 01 2020 Ondrej Holy <oholy@redhat.com> - 2:2.0.0-46.rc4.2
+- CVE-2020-13398: Fix out-of-bounds write in crypto.c (#1841978)
+
+* Wed May 20 2020 Ondrej Holy <oholy@redhat.com> - 2:2.0.0-46.rc4.1
+- CVE-2020-11521: Fix out-of-bounds write in planar.c (#1837632)
+- CVE-2020-11523: Fix integer overflow in region.c (#1837633)
+- CVE-2020-11524: Fix out-of-bounds write in interleaved.c (#1837631)
+
 * Wed Nov 28 2018 Ondrej Holy <oholy@redhat.com> - 2:2.0.0-46.rc4
 - Update to 2.0.0-rc4 (#1624340)
 
