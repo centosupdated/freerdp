@@ -18,7 +18,7 @@
 
 Name:           freerdp
 Version:        2.0.0
-Release:        2.rc4%{?dist}
+Release:        4.rc4%{?dist}.1
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
 URL:            http://www.freerdp.com/
@@ -27,6 +27,10 @@ Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{gittag}/FreeRDP-%{g
 Source1:        build-config.h
 
 Patch01:        fix-channels-smartcard-fix-StatusW_Call.patch
+Patch02:        Fixed-CVE-2020-11521-Out-of-bounds-write-in-planar-c.patch
+Patch03:        Fix-CVE-2020-11523-clamp-invalid-rectangles-to-size-.patch
+Patch06:        Fix-CVE-2020-11524-out-of-bounds-access-in-interleav.patch
+Patch07:        Fixed-GHSL-2020-102-heap-overflow.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -297,6 +301,14 @@ install -m 644 %{SOURCE1} $RPM_BUILD_ROOT/%{_includedir}/freerdp2/freerdp/
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Mon Jun 01 2020 Ondrej Holy <oholy@redhat.com> - 2.0.0-4.rc4.1
+- CVE-2020-13398: Fix out-of-bounds write in crypto.c (#1841974)
+
+* Wed May 20 2020 Ondrej Holy <oholy@redhat.com> - 2.0.0-4.rc4
+- CVE-2020-11521: Fix out-of-bounds write in planar.c (#1837621)
+- CVE-2020-11523: Fix integer overflow in region.c (#1837622)
+- CVE-2020-11524: Fix out-of-bounds write in interleaved.c (#1837623)
+
 * Mon Mar 30 2020 Ondrej Holy <oholy@redhat.com> - 2.0.0-2.rc4
 - Fix SCARD_INSUFFICIENT_BUFFER error (#1765199)
 
