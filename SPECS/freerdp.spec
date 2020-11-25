@@ -21,7 +21,7 @@
 %endif
 
 Name:           freerdp
-Version:        2.1.1
+Version:        2.2.0
 Release:        1%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
@@ -29,8 +29,6 @@ License:        ASL 2.0
 URL:            http://www.freerdp.com/
 
 Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{version}/FreeRDP-%{version}.tar.gz
-
-Patch1:         winpr-library-Use-RTLD_GLOBAL-for-dlopen.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -302,6 +300,9 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Fri Nov 20 2020 Ondrej Holy <oholy@redhat.com> - 2:2.2.0-1
+- Update to 2.2.0 (rhbz#1881971)
+
 * Mon May 25 2020 Ondrej Holy <oholy@redhat.com> - 2:2.1.1-1
 - Update to 2.1.1 (rhbz#1834287).
 
