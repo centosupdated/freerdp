@@ -22,7 +22,7 @@
 
 Name:           freerdp
 Version:        2.1.1
-Release:        2%{?dist}
+Release:        5%{?dist}
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
 URL:            http://www.freerdp.com/
@@ -31,6 +31,9 @@ Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{version}/FreeRDP-%{
 Source1:        build-config.h
 
 Patch1:         winpr-library-Use-RTLD_GLOBAL-for-dlopen.patch
+Patch0:         Add-checks-for-bitmap-and-glyph-width-heigth-values.patch
+# CVE-2021-41159 freerdp: improper client input validation for gateway connections allows to overwrite memory
+Patch2:         Refactored-RPC-gateway-parser.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -302,6 +305,16 @@ install -m 644 %{SOURCE1} $RPM_BUILD_ROOT/%{_includedir}/freerdp2/freerdp/
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Tue Nov 09 2021 Jan Grulich <jgrulich@redhat.com> - 2:2.2.0-5
+- Update: Refactored RPC gateway parser (rhbz#2017944)
+  + fix issues discovered by Covscan
+
+* Mon Nov 08 2021 Jan Grulich <jgrulich@redhat.com> - 2:2.2.0-4
+- Refactored RPC gateway parser (rhbz#2017944)
+
+* Fri Nov 05 2021 Felipe Borges <feborges@redhat.com> - 2.1.1-3
+- Add checks for bitmap and glyph width/heigth values (rhbz#2017951)
+
 * Mon May 25 2020 Ondrej Holy <oholy@redhat.com> - 2.1.1-2
 - Update to 2.1.1 (#1834286)
 
