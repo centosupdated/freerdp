@@ -21,8 +21,8 @@
 %endif
 
 Name:           freerdp
-Version:        2.4.0
-Release:        3%{?dist}
+Version:        2.4.1
+Release:        2%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
@@ -30,9 +30,12 @@ URL:            http://www.freerdp.com/
 
 Source0:        https://github.com/FreeRDP/FreeRDP/archive/%{version}/FreeRDP-%{version}.tar.gz
 
-Patch0:         Fix-FIPS-mode-support-and-build-with-OpenSSL-3.0.patch
-Patch1:         winpr-crypto-Exit-cleanly-when-EVP_EncryptInit_ex-fa.patch
-Patch2:         winpr-crypto-Load-legacy-provider-to-fix-rc4-with-Op.patch
+# https://github.com/FreeRDP/FreeRDP/issues/7436
+Patch0:         Fixed-7436-Datatype-mismatch-to-crypto_base64_decode.patch
+Patch1:         Fixed-7436-Datatype-mismatch.patch
+
+# https://github.com/FreeRDP/FreeRDP/pull/7448
+Patch2:         winpr-ssl-Load-legacy-provider-when-initializing-Ope.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -299,6 +302,13 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Fri Nov 26 2021 Ondrej Holy <oholy@redhat.com> - 2:2.4.1-2
+- Fix datatype mismatch / big-endian breakage
+- Load legacy provider when initializing OpenSSL 3.0
+
+* Wed Nov 10 2021 Ondrej Holy <oholy@redhat.com> - 2:2.4.1-1
+- Update to 2.4.1 (CVE-2021-41159, CVE-2021-41160).
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2:2.4.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
