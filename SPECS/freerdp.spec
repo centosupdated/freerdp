@@ -22,7 +22,7 @@
 
 Name:           freerdp
 Version:        2.2.0
-Release:        4%{?dist}
+Release:        8%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
@@ -39,6 +39,9 @@ Patch1:         Add-checks-for-bitmap-and-glyph-width-heigth-values.patch
 # CVE-2021-41159 freerdp: improper client input validation for gateway connections allows to overwrite memory
 Patch2:         Implement-missing-TSG-debug-functions.patch
 Patch3:         Refactored-RPC-gateway-parser.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2108866
+Patch4:         Fix-monitor-list-flag-being-ignored-on-X11-Wayland.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -310,6 +313,9 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Thu Aug 11 2022 Ondrej Holy <oholy@redhat.com> - 2:2.2.0-8
+- Fix /monitor-list output (rhbz#2108866)
+
 * Wed Nov 10 2021 Ondrej Holy <oholy@redhat.com> - 2:2.2.0-4
 - Refactored RPC gateway parser (rhbz#2017949)
 
