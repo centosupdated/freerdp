@@ -22,7 +22,7 @@
 
 Name:           freerdp
 Version:        2.4.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
@@ -36,6 +36,9 @@ Patch1:         Fixed-7436-Datatype-mismatch.patch
 
 # https://github.com/FreeRDP/FreeRDP/pull/7448
 Patch2:         winpr-ssl-Load-legacy-provider-when-initializing-Ope.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2023262
+Patch3:         Implement-BIO_CTRL_GET_KTLS_SEND-and-BIO_CTRL_GET_KT.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -302,6 +305,9 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Wed Jun 22 2022 Ondrej Holy <oholy@redhat.com> - - 2:2.4.1-3
+- Fix gateway functionality with OpenSSL 3.0 (#2023262)
+
 * Fri Nov 26 2021 Ondrej Holy <oholy@redhat.com> - 2:2.4.1-2
 - Fix datatype mismatch / big-endian breakage
 - Load legacy provider when initializing OpenSSL 3.0
