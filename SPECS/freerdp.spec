@@ -22,7 +22,7 @@
 
 Name:           freerdp
 Version:        2.2.0
-Release:        8%{?dist}
+Release:        10%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
@@ -42,6 +42,25 @@ Patch3:         Refactored-RPC-gateway-parser.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2108866
 Patch4:         Fix-monitor-list-flag-being-ignored-on-X11-Wayland.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2136151
+Patch5:         Fix-length-checks-in-parallel-driver.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2136153
+Patch6:         Fixed-missing-length-check-in-video-channel.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2145139
+Patch7:         Added-missing-length-checks-in-zgfx_decompress_segme.patch
+Patch8:         Fixed-division-by-zero-in-urbdrc.patch
+Patch9:         Added-missing-length-check-in-urb_control_transfer.patch
+Patch10:        Fixed-missing-input-buffer-length-check-in-urbdrc.patch
+Patch11:        Ensure-urb_create_iocompletion-uses-size_t-for-calcu.patch
+Patch12:        Added-function-_wcsncmp.patch
+Patch13:        winpr-crt-Fix-wcs-cmp-and-wcs-len-checks.patch
+Patch14:        winpr-crt-Added-wcsstr-implementation.patch
+Patch15:        Fixed-path-validation-in-drive-channel.patch
+Patch16:        Fixed-missing-stream-length-check-in-drive_file_quer.patch
+Patch17:        Fixed-format-string-for-Stream_CheckAndLogRequiredLe.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -313,6 +332,19 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Tue Dec 13 2022 Ondrej Holy <oholy@redhat.com> - 2:2.2.0-10
+- Fix "implicit declaration of function" errors (#2136153, #2145139)
+
+* Thu Dec 08 2022 Ondrej Holy <oholy@redhat.com> - - 2:2.2.0-9
+- CVE-2022-39282: Fix length checks in parallel driver (#2136151)
+- CVE-2022-39283: Add missing length check in video channel (#2136153)
+- CVE-2022-39316, CVE-2022-39317: Add missing length checks in zgfx (#2145139)
+- CVE-2022-39318: Fix division by zero in urbdrc channel (#2145139)
+- CVE-2022-39319: Add missing length checks in urbdrc channel (#2145139)
+- CVE-2022-39320: Ensure urb_create_iocompletion uses size_t (#2145139)
+- CVE-2022-39347: Fix path validation in drive channel (#2145139)
+- CVE-2022-41877: Add missing length check in drive channel (#2145139)
+
 * Thu Aug 11 2022 Ondrej Holy <oholy@redhat.com> - 2:2.2.0-8
 - Fix /monitor-list output (rhbz#2108866)
 
