@@ -22,7 +22,7 @@
 
 Name:           freerdp
 Version:        2.4.1
-Release:        3%{?dist}
+Release:        5%{?dist}
 Epoch:          2
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 License:        ASL 2.0
@@ -39,6 +39,25 @@ Patch2:         winpr-ssl-Load-legacy-provider-when-initializing-Ope.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2023262
 Patch3:         Implement-BIO_CTRL_GET_KTLS_SEND-and-BIO_CTRL_GET_KT.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2136152
+Patch4:         Fix-length-checks-in-parallel-driver.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2136154
+Patch5:         Fixed-missing-length-check-in-video-channel.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2145140
+Patch6:         Added-missing-length-checks-in-zgfx_decompress_segme.patch
+Patch7:         Fixed-division-by-zero-in-urbdrc.patch
+Patch8:         Added-missing-length-check-in-urb_control_transfer.patch
+Patch9:         Fixed-missing-input-buffer-length-check-in-urbdrc.patch
+Patch10:        Ensure-urb_create_iocompletion-uses-size_t-for-calcu.patch
+Patch11:        Added-function-_wcsncmp.patch
+Patch12:        winpr-crt-Fix-wcs-cmp-and-wcs-len-checks.patch
+Patch13:        winpr-crt-Added-wcsstr-implementation.patch
+Patch14:        Fixed-path-validation-in-drive-channel.patch
+Patch15:        Fixed-missing-stream-length-check-in-drive_file_quer.patch
+Patch16:        Fixed-format-string-for-Stream_CheckAndLogRequiredLe.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -305,6 +324,19 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools2.pc
 
 %changelog
+* Tue Dec 13 2022 Ondrej Holy <oholy@redhat.com> - 2:2.4.1-5
+- Fix "implicit declaration of function" errors (#2136155, #2145140)
+
+* Thu Dec 08 2022 Ondrej Holy <oholy@redhat.com> - - 2:2.4.1-4
+- CVE-2022-39282: Fix length checks in parallel driver (#2136152)
+- CVE-2022-39283: Add missing length check in video channel (#2136154)
+- CVE-2022-39316, CVE-2022-39317: Add missing length checks in zgfx (#2145140)
+- CVE-2022-39318: Fix division by zero in urbdrc channel (#2145140)
+- CVE-2022-39319: Add missing length checks in urbdrc channel (#2145140)
+- CVE-2022-39320: Ensure urb_create_iocompletion uses size_t (#2145140)
+- CVE-2022-39347: Fix path validation in drive channel (#2145140)
+- CVE-2022-41877: Add missing length check in drive channel (#2145140)
+
 * Wed Jun 22 2022 Ondrej Holy <oholy@redhat.com> - - 2:2.4.1-3
 - Fix gateway functionality with OpenSSL 3.0 (#2023262)
 
